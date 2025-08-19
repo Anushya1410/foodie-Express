@@ -1,6 +1,16 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { fileURLToPath } from 'url';
+import path from "path";
+
+// Get directory name equivalent
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 export default defineConfig({
-  base: "/foodie-Express/", 
-  plugins: [react()],
+   base: "/foodie-Express/", 
+  plugins: [
+    react(),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "client", "src"),
@@ -12,5 +22,11 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist"),
     emptyOutDir: true,
+  },
+  server: {
+    fs: {
+      strict: true,
+      deny: ["**/.*"],
+    },
   },
 });
